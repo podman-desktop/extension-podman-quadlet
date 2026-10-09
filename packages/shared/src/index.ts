@@ -17,6 +17,7 @@
  ***********************************************************************/
 
 // export api abstract classes
+export * from './apis/clipboard-api';
 export * from './apis/configuration-api';
 export * from './apis/dialog-api';
 export * from './apis/container-api';
