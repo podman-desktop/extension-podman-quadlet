@@ -44,6 +44,7 @@ import {
   PodletApi,
   RoutingApi,
   DialogApi,
+  ClipboardApi,
   ConfigurationApi,
   PodApi,
   VolumeApi,
@@ -57,6 +58,7 @@ import { ImageApiImpl } from '/@/apis/image-api-impl';
 import { PodletApiImpl } from '/@/apis/podlet-api-impl';
 import { RoutingApiImpl } from '/@/apis/routing-api-impl';
 import { DialogApiImpl } from '/@/apis/dialog-api-impl';
+import { ClipboardApiImpl } from '/@/apis/clipboard-api-impl';
 import { ConfigurationApiImpl } from '/@/apis/configuration-api-impl';
 import { PodApiImpl } from '/@/apis/pod-api-impl';
 import { VolumeApiImpl } from '/@/apis/volume-api-impl';
@@ -136,6 +138,7 @@ test('ensure init register all APIs', async () => {
     [PodletApi, PodletApiImpl],
     [RoutingApi, RoutingApiImpl],
     [DialogApi, DialogApiImpl],
+    [ClipboardApi, ClipboardApiImpl],
     [ConfigurationApi, ConfigurationApiImpl],
     [PodApi, PodApiImpl],
     [VolumeApi, VolumeApiImpl],

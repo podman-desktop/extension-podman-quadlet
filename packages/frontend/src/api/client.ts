@@ -25,6 +25,7 @@ import {
   ImageApi,
   LoggerApi,
   DialogApi,
+  ClipboardApi,
   PodApi,
   VolumeApi,
   NetworkApi,
@@ -54,6 +55,7 @@ export const networkAPI: NetworkApi = rpcBrowser.getProxy(NetworkApi);
 export const podletAPI: PodletApi = rpcBrowser.getProxy(PodletApi);
 export const loggerAPI: LoggerApi = rpcBrowser.getProxy(LoggerApi);
 export const dialogAPI: DialogApi = rpcBrowser.getProxy(DialogApi);
+export const clipboardAPI: ClipboardApi = rpcBrowser.getProxy(ClipboardApi);
 export const configurationAPI: ConfigurationApi = rpcBrowser.getProxy(ConfigurationApi);
 
 // The below code is used to save the state of the router in the podmanDesktopApi, so

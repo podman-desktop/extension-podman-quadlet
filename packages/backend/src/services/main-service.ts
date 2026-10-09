@@ -27,6 +27,7 @@ import {
   ImageApi,
   LoggerApi,
   DialogApi,
+  ClipboardApi,
   ConfigurationApi,
   PodApi,
   VolumeApi,
@@ -51,6 +52,7 @@ import { LoggerService } from '/@/services/logger-service';
 import { LoggerApiImpl } from '/@/apis/logger-api-impl';
 import { DialogService } from '/@/services/dialog-service';
 import { DialogApiImpl } from '/@/apis/dialog-api-impl';
+import { ClipboardApiImpl } from '/@/apis/clipboard-api-impl';
 import { PodletJsService } from '/@/services/podlet-js-service';
 import { ConfigurationService } from '/@/services/configuration-service';
 import { ConfigurationApiImpl } from '/@/apis/configuration-api-impl';
@@ -315,6 +317,12 @@ export class MainService implements Disposable, AsyncInit {
       dialog: dialog,
     });
     rpcExtension.registerInstance<DialogApi>(DialogApi, dialogApiImpl);
+
+    // clipboard api
+    const clipboardApiImpl = new ClipboardApiImpl({
+      clipboard: this.dependencies.env.clipboard,
+    });
+    rpcExtension.registerInstance<ClipboardApi>(ClipboardApi, clipboardApiImpl);
 
     // configuration api
     const configurationApiImpl = new ConfigurationApiImpl({
