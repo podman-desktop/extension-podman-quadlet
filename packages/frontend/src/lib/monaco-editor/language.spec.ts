@@ -31,6 +31,9 @@ test.each<{ path: string; expected: string }>([
   // extension should be case-insensitive
   { path: '/home/user/.config/containers/systemd/FOO.YML', expected: 'yaml' },
   { path: '/home/user/.config/containers/systemd/foo.ENV', expected: 'ini' },
+  // extensions matching an inherited object property should be kept as is
+  { path: '/home/user/.config/containers/systemd/foo.constructor', expected: 'constructor' },
+  { path: '/home/user/.config/containers/systemd/foo.__proto__', expected: '__proto__' },
   // dotenv files
   { path: '/home/user/.config/containers/systemd/.env', expected: 'ini' },
   { path: '/home/user/.config/containers/systemd/.env.local', expected: 'ini' },

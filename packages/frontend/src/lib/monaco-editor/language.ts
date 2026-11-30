@@ -19,13 +19,13 @@
 /**
  * Monaco language ids to use for the file extensions which do not match a language id
  */
-const LANGUAGES_BY_EXTENSION: Record<string, string> = {
-  yml: 'yaml',
+const LANGUAGES_BY_EXTENSION: Map<string, string> = new Map<string, string>([
+  ['yml', 'yaml'],
   // environment files (E.g. EnvironmentFile=foo.env) are made of KEY=VALUE lines, like ini files
-  env: 'ini',
+  ['env', 'ini'],
   // containers.conf modules (ContainersConfModule=foo.conf) use the TOML format, which is close to ini files
-  conf: 'ini',
-};
+  ['conf', 'ini'],
+]);
 
 /**
  * Get the monaco language id to use to display a file, based on its name
@@ -43,5 +43,5 @@ export function getLanguageFromPath(path: string): string {
   if (index <= 0) return 'plaintext';
 
   const extension = filename.substring(index + 1);
-  return LANGUAGES_BY_EXTENSION[extension] ?? extension;
+  return LANGUAGES_BY_EXTENSION.get(extension) ?? extension;
 }
