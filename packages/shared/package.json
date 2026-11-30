@@ -17,7 +17,7 @@
     "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2",
-    "@podman-desktop/api": "^1.30.7"
+    "@podman-desktop/api": "^1.31.0"
   },
   "files": [
     "dist",
