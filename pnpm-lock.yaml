@@ -311,8 +311,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(vite@8.4.0(@types/node@24.10.9)(jiti@2.7.0))
       '@podman-desktop/api':
-        specifier: ^1.30.7
-        version: 1.30.7
+        specifier: ^1.31.0
+        version: 1.31.0
       '@podman-desktop/podman-extension-api':
         specifier: ^1.29.1
         version: 1.29.1
@@ -472,8 +472,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(vite@8.4.0(@types/node@24.10.9)(jiti@2.7.0))
       '@podman-desktop/api':
-        specifier: ^1.30.7
-        version: 1.30.7
+        specifier: ^1.31.0
+        version: 1.31.0
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
@@ -493,8 +493,8 @@ importers:
   packages/shared:
     devDependencies:
       '@podman-desktop/api':
-        specifier: ^1.30.7
-        version: 1.30.7
+        specifier: ^1.31.0
+        version: 1.31.0
       vite:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@24.10.9)(jiti@2.7.0)
@@ -514,8 +514,8 @@ importers:
         specifier: 1.57.0
         version: 1.57.0
       '@podman-desktop/tests-playwright':
-        specifier: 1.30.7
-        version: 1.30.7
+        specifier: 1.31.0
+        version: 1.31.0
       '@types/node':
         specifier: ^24
         version: 24.10.9
@@ -1025,8 +1025,8 @@ packages:
   '@podman-desktop/api@1.29.1':
     resolution: {integrity: sha512-UtCY2t5hVLz5pHXSV5DmQESPLUqSxDgKhJfqlQ4GO7L0x/fQdaX22KGbuzOEUSs1KzB0nwWNB3ylaTcE/OBdZA==}
 
-  '@podman-desktop/api@1.30.7':
-    resolution: {integrity: sha512-QoHZ+dTKc8xQwc/45GJs/FUzuXApby0KJGpihqt+br7GDHAqpwJp1sTjZrhUZ8v1pkWBrDdutKASEbRZLvUMqQ==}
+  '@podman-desktop/api@1.31.0':
+    resolution: {integrity: sha512-4aUPr1PLqoGIwC3L545mtntzFPWLz+19Ls12/jYzY/es9XAccuwPPvXBTUosW0JPhBwHxboSyLOpQ1vJxYrZ5w==}
 
   '@podman-desktop/eslint-config@0.1.0':
     resolution: {integrity: sha512-u3AwhtAKSk8R4wJQRYl5iYzGSjUrZTwPtCN9tjaOiCyq5RsWW2UznBsRnZYtmnbO0sqOv0A6f9mcAh+/0AbGrw==}
@@ -1036,8 +1036,8 @@ packages:
   '@podman-desktop/podman-extension-api@1.29.1':
     resolution: {integrity: sha512-jB6oC97jyEUWIRyovCVShwRVjJbsJecs6qrDnMRkpRzP9RTChRXDZqdoenLmA5WKXpUC0++CXDerNIWopYIfJQ==}
 
-  '@podman-desktop/tests-playwright@1.30.7':
-    resolution: {integrity: sha512-VUSangdBV6p2iOumBDPyeoS8ONVi6ps85BtK2kXRqbqqGeUKT0pzxMkFkdsE9VaiYOusww9jK+jJYEBlNOzEOg==}
+  '@podman-desktop/tests-playwright@1.31.0':
+    resolution: {integrity: sha512-HdIN0PBtWXZ1lrLWf6fhNrxbfEUk2FHfLTmFo+bKpkJQJzhKp/PDRCs1ANb5d4Ipho2hERaXwRVYsjF1Ozrj7w==}
 
   '@podman-desktop/ui-svelte@1.28.3':
     resolution: {integrity: sha512-kodRltBjRKVkd40YNZRnU50TDGEmG/rW9YgnDk5S+w35WPglea8LOMP4fUZKRsXmFhj4OTqIyNgVHyXo01d0jQ==}
@@ -4742,7 +4742,7 @@ snapshots:
 
   '@podman-desktop/api@1.29.1': {}
 
-  '@podman-desktop/api@1.30.7': {}
+  '@podman-desktop/api@1.31.0': {}
 
   '@podman-desktop/eslint-config@0.1.0(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))':
     dependencies:
@@ -4752,7 +4752,7 @@ snapshots:
     dependencies:
       '@podman-desktop/api': 1.29.1
 
-  '@podman-desktop/tests-playwright@1.30.7': {}
+  '@podman-desktop/tests-playwright@1.31.0': {}
 
   '@podman-desktop/ui-svelte@1.28.3(svelte-fa@4.0.4(svelte@5.59.2(@typescript-eslint/types@8.72.0)))(svelte@5.59.2(@typescript-eslint/types@8.72.0))':
     dependencies:
