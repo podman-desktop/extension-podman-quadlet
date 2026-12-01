@@ -32,7 +32,6 @@ import noNull from 'eslint-plugin-no-null';
 import sonarjs from 'eslint-plugin-sonarjs';
 import etc from 'eslint-plugin-etc';
 import svelte from 'eslint-plugin-svelte';
-import redundantUndefined from 'eslint-plugin-redundant-undefined';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import vitest from '@vitest/eslint-plugin';
 
@@ -78,7 +77,6 @@ export default [
       etc: fixupPluginRules(etc),
       import: fixupPluginRules(importPlugin),
       'no-null': fixupPluginRules(noNull),
-      'redundant-undefined': fixupPluginRules(redundantUndefined),
       'simple-import-sort': fixupPluginRules(simpleImportSort),
       vitest,
     },
@@ -176,7 +174,6 @@ export default [
       'sonarjs/no-unused-expressions': 'off',
       'etc/no-commented-out-code': 'off',
       'etc/no-deprecated': 'off',
-      'redundant-undefined/redundant-undefined': 'error',
       'import/no-extraneous-dependencies': 'error',
       'import/no-restricted-paths': [
         'error',
