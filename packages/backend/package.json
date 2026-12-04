@@ -139,6 +139,6 @@
     "js-yaml": "^5.5.0",
     "podlet-js": "workspace:^",
     "ssh2": "^1.17.0",
-    "ssh2-sftp-client": "^12.1.1"
+    "ssh2-sftp-client": "^13.0.1"
   }
 }
