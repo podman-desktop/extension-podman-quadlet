@@ -11,7 +11,7 @@
   "publisher": "podman-desktop",
   "license": "Apache-2.0",
   "devDependencies": {
-    "@argos-ci/cli": "^6.16.1",
+    "@argos-ci/cli": "^7.1.0",
     "@playwright/test": "1.57.0",
     "@podman-desktop/tests-playwright": "1.31.0",
     "@types/node": "^24",
