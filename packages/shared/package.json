@@ -14,7 +14,7 @@
     "test:watch": "vitest watch --coverage --passWithNoTests"
   },
   "devDependencies": {
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2",
     "@podman-desktop/api": "^1.31.0"
