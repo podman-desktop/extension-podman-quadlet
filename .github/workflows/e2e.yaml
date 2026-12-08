@@ -76,6 +76,20 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Podman Desktop only waits 5s for the socket when autostarting
+      # `podman system service` on Linux, which is flaky on busy runners.
+      # Start the systemd user socket upfront so it is already available.
+      - name: Start Podman socket
+        if: runner.os == 'Linux'
+        run: |
+          systemctl --user enable --now podman.socket
+          for i in $(seq 1 30); do
+            [ -S "$XDG_RUNTIME_DIR/podman/podman.sock" ] && break
+            sleep 1
+          done
+          ls -l "$XDG_RUNTIME_DIR/podman/podman.sock"
+          podman --remote info --format '{{.Version.Version}}'
+
       # ==============================================
       # Installing Podman Desktop
       # ==============================================
