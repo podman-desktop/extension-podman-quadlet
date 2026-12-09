@@ -30,6 +30,8 @@ const PANEL_MOCK: WebviewPanel = {
 
 const NAVIGATION_API_MOCK: typeof NavigationApi = {
   navigateToResources: vi.fn(),
+  pushHistoryEntry: vi.fn(),
+  onDidNavigateToHistoryEntry: vi.fn(),
 } as unknown as typeof NavigationApi;
 
 beforeEach(() => {
@@ -55,6 +57,75 @@ describe('RoutingService#openQuadletCompose', () => {
 
     expect(routing.read()).toStrictEqual(`/quadlets/compose?filepath=${expected}`);
     expect(PANEL_MOCK.reveal).toHaveBeenCalledOnce();
+  });
+});
+
+describe('RoutingService#pushHistory', () => {
+  test('should delegate to navigation.pushHistoryEntry with correct arguments', async () => {
+    vi.mocked(NAVIGATION_API_MOCK.pushHistoryEntry).mockReturnValue(undefined);
+
+    const routing = getRoutingService();
+    await routing.pushHistory('/quadlets/details', 'Quadlets');
+
+    expect(NAVIGATION_API_MOCK.pushHistoryEntry).toHaveBeenCalledExactlyOnceWith({ id: '/quadlets/details', label: 'Quadlets' });
+  });
+
+  test('should propagate error from pushHistoryEntry', async () => {
+    vi.mocked(NAVIGATION_API_MOCK.pushHistoryEntry).mockRejectedValue(new Error('push failed'));
+
+    const routing = getRoutingService();
+
+    await expect(routing.pushHistory('/route', 'label')).rejects.toThrow('push failed');
+  });
+});
+
+describe('RoutingService#init history integration', () => {
+  test('should subscribe to onDidNavigateToHistoryEntry on init', async () => {
+    const disposeMock = vi.fn();
+    vi.mocked(NAVIGATION_API_MOCK.onDidNavigateToHistoryEntry).mockReturnValue({
+      dispose: disposeMock,
+    } as unknown as ReturnType<typeof NavigationApi.onDidNavigateToHistoryEntry>);
+
+    const routing = getRoutingService();
+    await routing.init();
+
+    expect(NAVIGATION_API_MOCK.onDidNavigateToHistoryEntry).toHaveBeenCalledExactlyOnceWith(expect.any(Function));
+    // callback is the first argument
+  });
+
+  test('history navigation should update route and reveal panel', async () => {
+    let historyCallback: (event: { id: string }) => void = () => {};
+    vi.mocked(NAVIGATION_API_MOCK.onDidNavigateToHistoryEntry).mockImplementation(callback => {
+      historyCallback = callback;
+      return { dispose: vi.fn() } as unknown as ReturnType<typeof NavigationApi.onDidNavigateToHistoryEntry>;
+    });
+
+    const routing = getRoutingService();
+    await routing.init();
+
+    // Simulate user navigating back via host history
+    historyCallback({ id: '/previous-route' });
+
+    // write is async (notify + reveal); wait a microtask
+    await vi.waitFor(() => {
+      expect(routing.read()).toStrictEqual('/previous-route');
+    });
+    expect(PANEL_MOCK.reveal).toHaveBeenCalledOnce();
+  });
+
+  test('dispose should dispose the history listener', async () => {
+    const disposeMock = vi.fn();
+    vi.mocked(NAVIGATION_API_MOCK.onDidNavigateToHistoryEntry).mockReturnValue({
+      dispose: disposeMock,
+    } as unknown as ReturnType<typeof NavigationApi.onDidNavigateToHistoryEntry>);
+
+    const routing = getRoutingService();
+    await routing.init();
+    routing.dispose();
+
+    expect(disposeMock).toHaveBeenCalledOnce();
+    // second dispose should not throw
+    expect(() => routing.dispose()).not.toThrow();
   });
 });
 
