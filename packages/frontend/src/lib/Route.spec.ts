@@ -20,37 +20,34 @@ import '@testing-library/jest-dom/vitest';
 
 import { render } from '@testing-library/svelte';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import Route from '/@/lib/Route.svelte';
+import { createRouteObject } from 'tinro/dist/tinro_lib';
 import { routingAPI, saveRouterState } from '/@/api/client';
+import RouteTest from '/@/lib/RouteTest.svelte';
 
 type TinroRouteMeta = { url: string; params: Record<string, string> };
 
 let capturedOnMeta: ((meta: TinroRouteMeta) => void) | undefined;
 
-vi.mock(import('tinro/dist/tinro_lib'), () => ({
-  createRouteObject: vi.fn((opts: { onMeta: (meta: TinroRouteMeta) => void }) => {
-    capturedOnMeta = opts.onMeta;
-    return {
-      update: vi.fn(),
-    };
-  }),
-}));
-
-vi.mock(import('/@/api/client'), () => ({
-  saveRouterState: vi.fn(),
-  routingAPI: {
-    pushHistory: vi.fn().mockResolvedValue(undefined),
-  },
-}));
+vi.mock(import('tinro/dist/tinro_lib'));
+vi.mock(import('/@/api/client'));
 
 beforeEach(() => {
-  vi.clearAllMocks();
+  vi.resetAllMocks();
   capturedOnMeta = undefined;
+
+  vi.mocked(saveRouterState).mockImplementation(() => {});
+  // auto-mock is cleared by resetAllMocks — recreate the spy
+  (routingAPI as unknown as Record<string, unknown>).pushHistory = vi.fn().mockResolvedValue(undefined);
+
+  vi.mocked(createRouteObject).mockImplementation((opts: { onMeta: (meta: TinroRouteMeta) => void }) => {
+    capturedOnMeta = opts.onMeta;
+    return { update: vi.fn() } as unknown as ReturnType<typeof createRouteObject>;
+  });
 });
 
 describe('Route', () => {
   test('should not push history when isAppMounted is false', () => {
-    render(Route, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: false } });
+    render(RouteTest, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: false } });
 
     expect(capturedOnMeta).toBeDefined();
     capturedOnMeta!({ url: '/', params: {} });
@@ -60,7 +57,7 @@ describe('Route', () => {
   });
 
   test('should save router state when isAppMounted is true', () => {
-    render(Route, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
+    render(RouteTest, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
 
     capturedOnMeta!({ url: '/quadlets/details', params: { id: '123' } });
 
@@ -68,7 +65,7 @@ describe('Route', () => {
   });
 
   test('should push history when breadcrumb is defined and isAppMounted is true', () => {
-    render(Route, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
+    render(RouteTest, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
 
     capturedOnMeta!({ url: '/quadlets/details', params: {} });
 
@@ -76,7 +73,7 @@ describe('Route', () => {
   });
 
   test('should not push history when breadcrumb is undefined', () => {
-    render(Route, { props: { path: '/quadlets/:id', isAppMounted: true } });
+    render(RouteTest, { props: { path: '/quadlets/:id', isAppMounted: true } });
 
     capturedOnMeta!({ url: '/quadlets/123', params: { id: '123' } });
 
@@ -85,7 +82,7 @@ describe('Route', () => {
   });
 
   test('should deduplicate consecutive pushes for the same url', () => {
-    render(Route, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
+    render(RouteTest, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
 
     capturedOnMeta!({ url: '/same-url', params: {} });
     capturedOnMeta!({ url: '/same-url', params: {} });
@@ -94,7 +91,7 @@ describe('Route', () => {
   });
 
   test('should push again when url changes', () => {
-    render(Route, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
+    render(RouteTest, { props: { path: '/', breadcrumb: 'Quadlets', isAppMounted: true } });
 
     capturedOnMeta!({ url: '/first', params: {} });
     capturedOnMeta!({ url: '/second', params: {} });

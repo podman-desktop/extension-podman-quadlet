@@ -25,7 +25,7 @@ export class RoutingService extends Publisher<string | undefined> implements Dis
 
   async init(): Promise<void> {
     this.#historyListener = this.dependencies.navigation.onDidNavigateToHistoryEntry(({ id }) => {
-      this.write(id).catch(() => {});
+      this.write(id).catch(console.error);
     });
   }
 
