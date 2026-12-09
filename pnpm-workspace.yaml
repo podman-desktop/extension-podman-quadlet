@@ -29,6 +29,7 @@ overrides:
   postcss-selector-parser@^7: ^7.1.6
   zod@^3: ^4.6.7
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.0 # GHSA-ghv9-86vm-4v8m
+  minimatch@^11: ^11.0.10
 nodeLinker: hoisted
 allowBuilds:
   cpu-features: true
