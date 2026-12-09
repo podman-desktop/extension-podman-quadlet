@@ -17,12 +17,17 @@ interface Dependencies {
 
 export class RoutingService extends Publisher<string | undefined> implements Disposable, AsyncInit {
   #route: string | undefined = undefined;
+  #historyListener: Disposable | undefined = undefined;
 
   constructor(protected dependencies: Dependencies) {
     super(dependencies.panel.webview, Messages.ROUTE_UPDATE, () => this.#route);
   }
 
-  async init(): Promise<void> {}
+  async init(): Promise<void> {
+    this.#historyListener = this.dependencies.navigation.onDidNavigateToHistoryEntry(({ id }) => {
+      this.write(id).catch(() => {});
+    });
+  }
 
   /**
    * This function return the route, and reset it.
@@ -71,8 +76,14 @@ export class RoutingService extends Publisher<string | undefined> implements Dis
     return this.dependencies.navigation.navigateToResources();
   }
 
+  async pushHistory(route: string, label: string): Promise<void> {
+    return this.dependencies.navigation.pushHistoryEntry({ id: route, label });
+  }
+
   override dispose(): void {
     super.dispose();
+    this.#historyListener?.dispose();
+    this.#historyListener = undefined;
     this.#route = undefined;
   }
 }

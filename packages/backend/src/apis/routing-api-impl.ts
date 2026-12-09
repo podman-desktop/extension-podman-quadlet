@@ -20,4 +20,8 @@ export class RoutingApiImpl extends RoutingApi {
   override async navigateToResources(): Promise<void> {
     return this.dependencies.routing.navigateToResources();
   }
+
+  override async pushHistory(route: string, label: string): Promise<void> {
+    return this.dependencies.routing.pushHistory(route, label);
+  }
 }

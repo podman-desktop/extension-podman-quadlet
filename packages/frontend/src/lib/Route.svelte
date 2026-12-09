@@ -1,7 +1,7 @@
 <script lang="ts">
 import { createRouteObject } from 'tinro/dist/tinro_lib';
 import type { TinroRouteMeta } from 'tinro';
-import { saveRouterState } from '../api/client';
+import { saveRouterState, routingAPI } from '../api/client';
 
 /**
  * Route component.
@@ -21,6 +21,8 @@ let showContent = false;
 let params: Record<string, string> = {};
 let meta: TinroRouteMeta = {} as TinroRouteMeta;
 
+let lastPushedUrl: string | undefined = undefined;
+
 const route = createRouteObject({
   fallback,
   onShow() {
@@ -35,6 +37,10 @@ const route = createRouteObject({
 
     if (isAppMounted) {
       saveRouterState({ url: newMeta.url });
+      if (breadcrumb && newMeta.url !== lastPushedUrl) {
+        lastPushedUrl = newMeta.url;
+        routingAPI.pushHistory(newMeta.url, breadcrumb).catch(console.error);
+      }
     }
   },
 });

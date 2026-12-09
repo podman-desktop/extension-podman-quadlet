@@ -15,4 +15,6 @@ export abstract class RoutingApi {
    * and manage the Podman machines.
    */
   abstract navigateToResources(): Promise<void>;
+
+  abstract pushHistory(route: string, label: string): Promise<void>;
 }
