@@ -322,8 +322,8 @@ importers:
         specifier: ^1.17.0
         version: 1.17.0
       ssh2-sftp-client:
-        specifier: ^12.1.1
-        version: 12.1.1
+        specifier: ^13.0.1
+        version: 13.0.1
     devDependencies:
       '@codecov/vite-plugin':
         specifier: ^2.0.1
@@ -346,9 +346,6 @@ importers:
       '@types/ssh2':
         specifier: ^1.15.6
         version: 1.15.6
-      '@types/ssh2-sftp-client':
-        specifier: ^9.0.6
-        version: 9.0.6
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -1342,9 +1339,6 @@ packages:
 
   '@types/semver@7.5.8':
     resolution: {integrity: sha512-I8EUhyrgfLrcTkzV3TSsGyl1tSuPrEDzr0yd5m90UgNxQkyDXULk3b6MlQqTCpZpNtWe1K0hzclnZkTcLBe2UQ==}
-
-  '@types/ssh2-sftp-client@9.0.6':
-    resolution: {integrity: sha512-4+KvXO/V77y9VjI2op2T8+RCGI/GXQAwR0q5Qkj/EJ5YSeyKszqZP6F8i3H3txYoBqjc7sgorqyvBP3+w1EHyg==}
 
   '@types/ssh2@1.15.6':
     resolution: {integrity: sha512-oGdxhBqcRTwSTKFm+9EiKzkNVYRLEFkcW44lhguvBalGJbWfGnDt/ezwSUZc+SF9m9bMc3VyklNAtp7zICjS5w==}
@@ -3355,9 +3349,9 @@ packages:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
 
-  ssh2-sftp-client@12.1.1:
-    resolution: {integrity: sha512-wYVDgwkpcKG2iPGQQ+QR33xkWqLFIaVrYvA+uON4pmxTPaPuB81f1aooUEPN75e/9DCK6rrKYXb6zR6zP3+EtA==}
-    engines: {node: '>=18.20.4'}
+  ssh2-sftp-client@13.0.1:
+    resolution: {integrity: sha512-xbCr6jKoPsVRP66lbSS/7QDAGVHz991HUyrrWixb1kS0INeOPP882xY2VYEAIs9E0SnFxzl9igAw7wgJHcso+A==}
+    engines: {node: '>=22.12'}
 
   ssh2@1.17.0:
     resolution: {integrity: sha512-wPldCk3asibAjQ/kziWQQt1Wh3PgDFpC0XpwclzKcdT1vql6KeYxf5LIt4nlFkUeR8WuphYMKqUA56X4rjbfgQ==}
@@ -4641,10 +4635,6 @@ snapshots:
       undici-types: 7.16.0
 
   '@types/semver@7.5.8': {}
-
-  '@types/ssh2-sftp-client@9.0.6':
-    dependencies:
-      '@types/ssh2': 1.15.6
 
   '@types/ssh2@1.15.6':
     dependencies:
@@ -6754,8 +6744,9 @@ snapshots:
 
   source-map-js@1.2.2: {}
 
-  ssh2-sftp-client@12.1.1:
+  ssh2-sftp-client@13.0.1:
     dependencies:
+      '@types/ssh2': 1.15.6
       concat-stream: 2.0.0
       ssh2: 1.17.0
 

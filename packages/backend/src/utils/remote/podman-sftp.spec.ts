@@ -18,6 +18,7 @@
 import { vi, test, expect, beforeEach, afterEach, describe, assert } from 'vitest';
 import type { ConnectConfig } from 'ssh2';
 import SftpClient from 'ssh2-sftp-client';
+import type { FileStats } from 'ssh2-sftp-client';
 import { isFileNotFoundError } from '@podman-desktop/quadlet-extension-core-api';
 import { DEFAULT_FILE_MODE, PodmanSFTP } from '/@/utils/remote/podman-sftp';
 
@@ -193,7 +194,7 @@ describe('write', () => {
     // stat mode includes the file type (0o100000 for a regular file)
     vi.mocked(SftpClient.prototype.stat).mockResolvedValue({
       mode: 0o100000 | mode,
-    } as unknown as SftpClient.FileStats);
+    } as unknown as FileStats);
 
     await podmanSFTP.write('/foo/bar.txt', 'hello');
 
@@ -207,7 +208,7 @@ describe('write', () => {
     vi.mocked(SftpClient.prototype.exists).mockResolvedValue('-');
     vi.mocked(SftpClient.prototype.stat).mockResolvedValue({
       mode: 0o100600,
-    } as unknown as SftpClient.FileStats);
+    } as unknown as FileStats);
 
     await podmanSFTP.write('~/foo/bar.txt', 'hello');
 
