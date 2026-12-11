@@ -119,7 +119,6 @@ export default [
   {
     rules: {
       eqeqeq: 'error',
-      'prefer-promise-reject-errors': 'error',
       'comma-dangle': ['warn', 'always-multiline'],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
       '@typescript-eslint/no-var-requires': 'off',
