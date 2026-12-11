@@ -15,17 +15,20 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  ***********************************************************************/
-import { join, resolve } from 'node:path';
+import { podmanDesktopApiMockPlugin } from '@podman-desktop/api-mocks-vitest/plugin';
 import { mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config';
 
-const WORKSPACE_ROOT = join(__dirname, '..', '..');
-
 export default mergeConfig(viteConfig, {
+  plugins: [podmanDesktopApiMockPlugin()],
   test: {
     include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
-    alias: {
-      '@podman-desktop/api': resolve(WORKSPACE_ROOT, '__mocks__', '@podman-desktop', 'api.js'),
+    server: {
+      deps: {
+        // workaround for https://github.com/podman-desktop/podman-desktop/issues/20349:
+        // the published mock uses `module.exports` in an ESM package, inline it so vitest transforms it
+        inline: ['@podman-desktop/api-mocks-vitest'],
+      },
     },
   },
 });
