@@ -76,6 +76,12 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # The podman.socket user unit is disabled by default on ubuntu runners,
+      # so Podman Desktop may not find the API socket and the smoke tests flake
+      - name: Ensure podman socket is running (Linux)
+        if: runner.os == 'Linux'
+        run: systemctl --user enable --now podman.socket && systemctl --user status podman.socket
+
       # ==============================================
       # Installing Podman Desktop
       # ==============================================
