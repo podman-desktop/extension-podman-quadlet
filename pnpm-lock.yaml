@@ -492,6 +492,9 @@ importers:
       '@podman-desktop/api':
         specifier: ^1.31.0
         version: 1.31.0
+      '@podman-desktop/api-mocks-vitest':
+        specifier: ^1.31.0
+        version: 1.31.0(vitest@5.1.2)
       '@types/js-yaml':
         specifier: ^4.0.9
         version: 4.0.9
@@ -513,6 +516,9 @@ importers:
       '@podman-desktop/api':
         specifier: ^1.31.0
         version: 1.31.0
+      '@podman-desktop/api-mocks-vitest':
+        specifier: ^1.31.0
+        version: 1.31.0(vitest@5.1.2)
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@24.10.9)(jiti@2.7.0)
@@ -1002,6 +1008,11 @@ packages:
     resolution: {integrity: sha512-6TyEnHgd6SArQO8UO2OMTxshln3QMWBtPGrOCgs3wVEmQmwyuNtB10IZMfmYDE0riwNR1cu4q+pPcxMVtaG3TA==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@podman-desktop/api-mocks-vitest@1.31.0':
+    resolution: {integrity: sha512-hbSE3gUq+Ewhvu4gTexCCms2EPcqNg7wG7WOj85iUD5QXhr9IkfJwLgiJXhXaTIB22d/q4SiFv41O0xvTSyPmQ==}
+    peerDependencies:
+      vitest: '>=2.0.0'
 
   '@podman-desktop/api@1.29.1':
     resolution: {integrity: sha512-UtCY2t5hVLz5pHXSV5DmQESPLUqSxDgKhJfqlQ4GO7L0x/fQdaX22KGbuzOEUSs1KzB0nwWNB3ylaTcE/OBdZA==}
@@ -4430,6 +4441,10 @@ snapshots:
   '@playwright/test@1.57.0':
     dependencies:
       playwright: 1.57.0
+
+  '@podman-desktop/api-mocks-vitest@1.31.0(vitest@5.1.2)':
+    dependencies:
+      vitest: 5.1.2(@types/node@24.10.9)(@vitest/coverage-v8@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@24.10.9)(jiti@2.7.0))
 
   '@podman-desktop/api@1.29.1': {}
 
