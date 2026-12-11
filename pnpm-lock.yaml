@@ -526,8 +526,8 @@ importers:
   tests/playwright:
     devDependencies:
       '@argos-ci/cli':
-        specifier: ^7.1.0
-        version: 7.1.0(@types/node@24.10.9)(supports-color@11.0.0)
+        specifier: ^7.2.0
+        version: 7.2.0(@types/node@24.10.9)(supports-color@11.0.0)
       '@playwright/test':
         specifier: 1.57.0
         version: 1.57.0
@@ -567,17 +567,17 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@argos-ci/api-client@0.39.1':
-    resolution: {integrity: sha512-BwWZdzllLAS0ssUpsDlRurMYUMShmz6Qx/eyru2XJDxad9hnMXX5BcospPACAfeGJAUc1v1pah70bc88A3vVhw==}
+  '@argos-ci/api-client@0.40.0':
+    resolution: {integrity: sha512-CbYSRdVvmH9jWaSR8clRWP1fogm3S+qMzJLRG8DOwuBb0YaTBiioRQtrao/XAKlDKHhL12tkTss/NIul2DqPtQ==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/cli@7.1.0':
-    resolution: {integrity: sha512-prFqaUszP2pbiqk6qPUH2uioNW/JKg2anDDNC8mWFlsvplibNtvKlMAuyozuMaT/+TLKueEo4jc8HmQ+JWBfUg==}
+  '@argos-ci/cli@7.2.0':
+    resolution: {integrity: sha512-06UdIVgreZa9LYc5yfqj98LiEuWqLwZGA5GF4omGiY83sDmgo9js1MoqyBum0osXZA0UKyDb3pV9mXGX4mlGxg==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@argos-ci/core@7.1.0':
-    resolution: {integrity: sha512-TPaahF1Ejf6HPJ4PrMQv0eUPerd5wUDWKYzJ4zudHw+XjVYewV7XmYCpcM46wCnUiWiUDyCr6ZISUfkitXTQDw==}
+  '@argos-ci/core@7.1.1':
+    resolution: {integrity: sha512-YHNqAdC9l+eGMY2qhuoiQfX5iXH+tE0e952XjW5yg9moAZghyZZswa5G231/V8KtM0WbyAFGH8hzutzLAhFCVg==}
     engines: {node: '>=22.0.0'}
 
   '@argos-ci/util@5.0.0':
@@ -4025,7 +4025,7 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@argos-ci/api-client@0.39.1(supports-color@11.0.0)':
+  '@argos-ci/api-client@0.40.0(supports-color@11.0.0)':
     dependencies:
       debug: 4.4.3(supports-color@11.0.0)
       openapi-fetch: 0.17.0
@@ -4033,10 +4033,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@argos-ci/cli@7.1.0(@types/node@24.10.9)(supports-color@11.0.0)':
+  '@argos-ci/cli@7.2.0(@types/node@24.10.9)(supports-color@11.0.0)':
     dependencies:
-      '@argos-ci/api-client': 0.39.1(supports-color@11.0.0)
-      '@argos-ci/core': 7.1.0(@types/node@24.10.9)(supports-color@11.0.0)
+      '@argos-ci/api-client': 0.40.0(supports-color@11.0.0)
+      '@argos-ci/core': 7.1.1(@types/node@24.10.9)(supports-color@11.0.0)
       '@vercel/detect-agent': 1.2.7
       commander: 15.1.0
       open: 11.0.4
@@ -4045,9 +4045,9 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@argos-ci/core@7.1.0(@types/node@24.10.9)(supports-color@11.0.0)':
+  '@argos-ci/core@7.1.1(@types/node@24.10.9)(supports-color@11.0.0)':
     dependencies:
-      '@argos-ci/api-client': 0.39.1(supports-color@11.0.0)
+      '@argos-ci/api-client': 0.40.0(supports-color@11.0.0)
       '@argos-ci/util': 5.0.0
       convict: 6.2.5
       debug: 4.4.3(supports-color@11.0.0)
