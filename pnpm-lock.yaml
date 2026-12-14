@@ -322,8 +322,8 @@ importers:
         specifier: ^1.17.0
         version: 1.17.0
       ssh2-sftp-client:
-        specifier: ^12.1.1
-        version: 12.1.1
+        specifier: ^13.0.1
+        version: 13.0.1
     devDependencies:
       '@codecov/vite-plugin':
         specifier: ^2.0.1
@@ -3396,9 +3396,9 @@ packages:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
 
-  ssh2-sftp-client@12.1.1:
-    resolution: {integrity: sha512-wYVDgwkpcKG2iPGQQ+QR33xkWqLFIaVrYvA+uON4pmxTPaPuB81f1aooUEPN75e/9DCK6rrKYXb6zR6zP3+EtA==}
-    engines: {node: '>=18.20.4'}
+  ssh2-sftp-client@13.0.1:
+    resolution: {integrity: sha512-xbCr6jKoPsVRP66lbSS/7QDAGVHz991HUyrrWixb1kS0INeOPP882xY2VYEAIs9E0SnFxzl9igAw7wgJHcso+A==}
+    engines: {node: '>=22.12'}
 
   ssh2@1.17.0:
     resolution: {integrity: sha512-wPldCk3asibAjQ/kziWQQt1Wh3PgDFpC0XpwclzKcdT1vql6KeYxf5LIt4nlFkUeR8WuphYMKqUA56X4rjbfgQ==}
@@ -6847,8 +6847,9 @@ snapshots:
 
   source-map-js@1.2.2: {}
 
-  ssh2-sftp-client@12.1.1:
+  ssh2-sftp-client@13.0.1:
     dependencies:
+      '@types/ssh2': 1.15.6
       concat-stream: 2.0.0
       ssh2: 1.17.0
 
