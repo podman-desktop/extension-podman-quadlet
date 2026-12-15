@@ -22,7 +22,6 @@ import js from '@eslint/js';
 import typescriptLint from 'typescript-eslint';
 import tsParser from '@typescript-eslint/parser';
 import svelteParser from 'svelte-eslint-parser';
-import importPlugin from 'eslint-plugin-import';
 import { fixupConfigRules, fixupPluginRules } from '@eslint/compat';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -67,7 +66,7 @@ export default [
   sonarjs.configs.recommended,
   ...svelte.configs['flat/recommended'],
   ...fixupConfigRules(
-    compat.extends('plugin:import/recommended', 'plugin:import/typescript', 'plugin:etc/recommended'),
+    compat.extends('plugin:etc/recommended'),
   ),
   {
     plugins: {
@@ -75,7 +74,6 @@ export default [
       unicorn,
       // non-compliant v9 plug-ins
       etc: fixupPluginRules(etc),
-      import: fixupPluginRules(importPlugin),
       'no-null': fixupPluginRules(noNull),
       'simple-import-sort': fixupPluginRules(simpleImportSort),
       vitest,
