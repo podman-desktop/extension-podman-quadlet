@@ -25,8 +25,8 @@ overrides:
   browserslist@<=4.28.6: '>=4.28.7'
   fast-uri@^3: ^3.1.9
   source-map-js@^1: ^1.2.2
-  postcss-selector-parser@^6: ^7.1.6
-  postcss-selector-parser@^7: ^7.1.6
+  postcss-selector-parser@^6: ^6.1.6
+  postcss-selector-parser@^7: ^7.1.8
   zod@^3: ^4.6.7
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.0 # GHSA-ghv9-86vm-4v8m
   minimatch@^11: ^11.0.10
