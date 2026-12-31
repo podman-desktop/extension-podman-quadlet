@@ -431,8 +431,8 @@ importers:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
       filesize:
-        specifier: ^11.0.40
-        version: 11.0.40
+        specifier: ^11.0.41
+        version: 11.0.41
       humanize-duration:
         specifier: ^3.36.1
         version: 3.36.1
@@ -906,6 +906,9 @@ packages:
     engines: {node: '>=20.9.0'}
     cpu: [x64]
     os: [win32]
+
+  '@isaacs/nonrecursive-glob-match@1.1.13':
+    resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
 
   '@isaacs/nonrecursive-glob-match@1.1.14':
     resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
@@ -2354,8 +2357,8 @@ packages:
   file-entry-cache@11.1.5:
     resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
 
-  filesize@11.0.40:
-    resolution: {integrity: sha512-3HLUCv/4+4dyqRWhL96lIVFN8sv5oONAz0RpCiRxQnc4TAtSe/gPaASuTmOwP7KIut7v26frdo2rqip7lD0tfQ==}
+  filesize@11.0.41:
+    resolution: {integrity: sha512-Thi2rwWzHrbx/1n0mjKJSRApweZD6CCU/Lo/OkqRC3XkU9cEw4GJijIkONhNvyGfPvIP90v+FrLTUMoBJCIrew==}
     engines: {node: '>= 10.8.0'}
 
   fill-range@7.1.1:
@@ -2929,6 +2932,10 @@ packages:
   min-indent@1.0.1:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
+
+  minimatch@11.0.28:
+    resolution: {integrity: sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==}
+    engines: {node: 20 || >=22}
 
   minimatch@11.0.30:
     resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
@@ -4322,6 +4329,8 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
+  '@isaacs/nonrecursive-glob-match@1.1.13': {}
+
   '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -5560,7 +5569,7 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@11.0.0)
       eslint-import-context: 0.1.9(unrs-resolver@1.13.0)
       is-glob: 4.0.3
-      minimatch: 11.0.30
+      minimatch: 11.0.28
       semver: 7.8.6
       stable-hash-x: 0.2.0
       unrs-resolver: 1.13.0
@@ -5804,7 +5813,7 @@ snapshots:
     dependencies:
       flat-cache: 6.1.23
 
-  filesize@11.0.40: {}
+  filesize@11.0.41: {}
 
   fill-range@7.1.1:
     dependencies:
@@ -6318,6 +6327,11 @@ snapshots:
   mimic-function@5.0.1: {}
 
   min-indent@1.0.1: {}
+
+  minimatch@11.0.28:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.13
+      brace-expansion: 5.0.12
 
   minimatch@11.0.30:
     dependencies:
